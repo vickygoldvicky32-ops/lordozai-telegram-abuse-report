@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abuse Report</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0d1117;
+    color: #00ff9c;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    color: red;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+}
+
+select, input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: #161b22;
+    border: 1px solid #00ff9c;
+    color: #00ff9c;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: red;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkred;
+}
+
+.disclaimer {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>Abuse Report</header>
+
+<div class="container">
+
+<label>Select Report Type</label>
+<select id="type">
+<option>👤 User</option>
+<option>📢 Channel</option>
+<option>👥 Group</option>
+</select>
+
+<label>Reason</label>
+<select id="reason">
+<option>⚔️ Violence</option>
+<option>💊 Illegal Drugs</option>
+<option>🎭 Fake Account</option>
+<option>📩 Spam</option>
+<option>💰 Fraudulent Activity</option>
+<option>😡 Harassment & Bullying</option>
+<option>🔞 Pornography</option>
+<option>🚨 Child Abuse</option>
+<option>📄 Personal Details Leak</option>
+<option>✏️ Other</option>
+</select>
+
+<label>If Other, specify</label>
+<textarea id="other"></textarea>
+
+<label>Target Username</label>
+<input type="text" id="username" placeholder="@username">
+
+<div class="disclaimer">
+By submitting, you confirm the report is truthful. Please include evidence when sending to abuse@telegram.org.
+</div>
+
+<button onclick="sendReport()">Submit Report</button>
+
+</div>
+
+<footer>Developed by @lordozaihimself1</footer>
+
+<script>
+function generateSubject(type, username, reason) {
+    const subjects = [
+        `Report: ${reason} - ${username}`,
+        `Urgent Review Required: ${type} (${reason})`,
+        `Flagged Account: ${username}`,
+        `Policy Violation Report - ${reason}`,
+        `Abuse Report Submission: ${type}`
+    ];
+    return subjects[Math.floor(Math.random() * subjects.length)];
+}
+
+function generateReport(type, username, reason) {
+    const templates = [
+`This report concerns a ${type.toLowerCase()} identified as ${username}. The account has been associated with ${reason.toLowerCase()} which may violate platform policies. This behavior raises concerns regarding user safety and platform integrity. A full investigation is recommended to verify the activity and apply appropriate moderation action if necessary.`,
+
+`A ${type.toLowerCase()} operating under the username ${username} has been flagged for ${reason.toLowerCase()}. This activity appears to breach community guidelines and may negatively affect users. Immediate review is requested to ensure compliance with platform rules.`,
+
+`The ${type.toLowerCase()} ${username} is being reported due to ${reason.toLowerCase()}. Such behavior may pose risks to users and violate platform standards. A detailed investigation is recommended for proper action.`
+    ];
+
+    let text = templates[Math.floor(Math.random() * templates.length)];
+
+    if (text.length > 600) text = text.substring(0, 600);
+    if (text.length < 500) {
+        text += " Further review is recommended to ensure platform safety and policy compliance.";
+    }
+
+    return text;
+}
+
+function sendReport() {
+    let type = document.getElementById("type").value;
+    let reason = document.getElementById("reason").value;
+    let other = document.getElementById("other").value;
+    let username = document.getElementById("username").value;
+
+    let finalReason = (reason.includes("Other") && other.trim() !== "")
+        ? other
+        : reason;
+
+    let subject = generateSubject(type, username, finalReason);
+    let body = generateReport(type, username, finalReason);
+
+    let mailto = `mailto:abuse@telegram.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailto;
+}
+</script>
+
+</body>
+</html>
